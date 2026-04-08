@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaviazhakan .B | AI & DS Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#050505;color:#e5e5e5;overflow-x:hidden}
+        ::selection{background:#3b82f6;color:#fff}
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:#0A0A0A}
+        ::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+
+        .kamui-container{position:absolute;top:50%;right:-100px;transform:translateY(-50%);width:600px;height:600px;opacity:.15;pointer-events:none}
+        .kamui-spiral{position:absolute;top:50%;left:50%;width:100%;height:100%;transform:translate(-50%,-50%);animation:kamuiSpin 12s linear infinite}
+        @keyframes kamuiSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+        .kamui-spiral-reverse{animation-direction:reverse;animation-duration:8s}
+        .sharingan{position:absolute;width:300px;height:300px;top:50%;right:0;transform:translateY(-50%);pointer-events:none}
+        .tomoe{position:absolute;width:20px;height:20px;background:radial-gradient(circle,#dc2626 40%,transparent 70%);border-radius:50%;animation:tomoeOrbit 6s linear infinite}
+        .tomoe:nth-child(2){animation-delay:-2s}
+        .tomoe:nth-child(3){animation-delay:-4s}
+        @keyframes tomoeOrbit{0%{transform:rotate(0deg) translateX(120px) rotate(0deg)}100%{transform:rotate(360deg) translateX(120px) rotate(-360deg)}}
+        .warp-in{animation:warpIn 1s cubic-bezier(.16,1,.3,1) forwards;opacity:0}
+        @keyframes warpIn{0%{opacity:0;transform:scale(.3) rotate(-180deg);filter:blur(20px)}60%{opacity:1;filter:blur(2px)}100%{opacity:1;transform:scale(1) rotate(0deg);filter:blur(0)}}
+        .kamui-transition{position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;pointer-events:none;display:none}
+        .kamui-transition.active{display:block}
+        .kamui-vortex{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:0;height:0;border-radius:50%;background:radial-gradient(circle,#1a0505 0%,#dc262633 30%,transparent 70%);animation:kamuiWarp .8s ease-in-out forwards}
+        @keyframes kamuiWarp{0%{width:0;height:0;opacity:1}50%{width:200vmax;height:200vmax;opacity:.8}100%{width:0;height:0;opacity:0}}
+        .particle{position:absolute;width:2px;height:2px;background:#dc2626;border-radius:50%;opacity:0;animation:particleFloat 4s ease-in-out infinite}
+        @keyframes particleFloat{0%{opacity:0;transform:translateY(0) scale(0)}20%{opacity:.6}80%{opacity:.3}100%{opacity:0;transform:translateY(-120px) scale(1.5)}}
+        .animate-on-scroll{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+        .animate-on-scroll.visible{opacity:1;transform:translateY(0)}
+        .delay-100{transition-delay:100ms}.delay-200{transition-delay:200ms}.delay-300{transition-delay:300ms}.delay-400{transition-delay:400ms}.delay-500{transition-delay:500ms}.delay-600{transition-delay:600ms}.delay-700{transition-delay:700ms}.delay-800{transition-delay:800ms}
+        .gradient-text{background:linear-gradient(135deg,#e5e5e5 0%,#dc2626 50%,#e5e5e5 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmerText 4s ease-in-out infinite}
+        @keyframes shimmerText{0%,100%{background-position:0% center}50%{background-position:200% center}}
+        .gradient-text-blue{background:linear-gradient(to bottom,#fff,rgba(255,255,255,.9),rgba(255,255,255,.5));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .skill-card{transition:all .4s cubic-bezier(.16,1,.3,1);border:1px solid rgba(255,255,255,.05)}
+        .skill-card:hover{border-color:rgba(220,38,38,.3);transform:translateY(-8px);box-shadow:0 0 40px rgba(220,38,38,.1)}
+        .project-card{transition:all .5s cubic-bezier(.16,1,.3,1);border:1px solid rgba(255,255,255,.05)}
+        .project-card:hover{border-color:rgba(59,130,246,.3);transform:translateY(-8px);box-shadow:0 0 40px rgba(59,130,246,.1)}
+        .project-card:hover .project-img{transform:scale(1.05);opacity:.8}
+        .nav-link{position:relative;transition:color .3s}
+        .nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#dc2626;transition:width .3s}
+        .nav-link:hover::after,.nav-link.active::after{width:100%}
+        .nav-link:hover,.nav-link.active{color:#fff}
+        .mobile-menu{transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+        .mobile-menu.open{transform:translateX(0)}
+        .obito-eye{animation:sharinganPulse 3s ease-in-out infinite}
+        @keyframes sharinganPulse{0%,100%{filter:drop-shadow(0 0 10px rgba(220,38,38,.3))}50%{filter:drop-shadow(0 0 30px rgba(220,38,38,.8))}}
+        .progress-fill{transition:width 1.5s cubic-bezier(.16,1,.3,1);width:0}
+        .form-input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);transition:all .3s}
+        .form-input:focus{outline:none;border-color:rgba(220,38,38,.5);box-shadow:0 0 20px rgba(220,38,38,.1);background:rgba(255,255,255,.05)}
+        .toast{transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1)}
+        .toast.show{transform:translateY(0);opacity:1}
+        .blend-overlay{mix-blend-mode:overlay}
+        .tag-pill{transition:all .3s}
+        .tag-pill:hover{transform:translateY(-2px)}
+        .contact-card{transition:all .3s cubic-bezier(.16,1,.3,1)}
+        .contact-card:hover{transform:scale(1.02);border-color:rgba(255,255,255,.12)}
+        .stat-number{font-variant-numeric:tabular-nums}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        .float-anim{animation:float 6s ease-in-out infinite}
+    </style>
+</head>
+<body>
+
+    <div class="kamui-transition" id="kamuiTransition"><div class="kamui-vortex"></div></div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-5" style="background:rgba(5,5,5,.8);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-3 group" onclick="navigateTo('home')">
+                <div class="w-9 h-9 rounded-lg flex items-center justify-center obito-eye" style="background:linear-gradient(135deg,#1a0505,#450a0a)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#dc2626" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#dc2626"/><circle cx="12" cy="5" r="1.5" fill="#dc2626"/><circle cx="17.5" cy="15.5" r="1.5" fill="#dc2626"/><circle cx="6.5" cy="15.5" r="1.5" fill="#dc2626"/></svg>
+                </div>
+                <span class="text-lg font-semibold tracking-tight group-hover:text-white transition-colors">Kaviazhakan</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="nav-link text-sm text-neutral-400 active" onclick="navigateTo('home')">Home</a>
+                <a href="#about" class="nav-link text-sm text-neutral-400" onclick="navigateTo('about')">About</a>
+                <a href="#skills" class="nav-link text-sm text-neutral-400" onclick="navigateTo('skills')">Skills</a>
+                <a href="#projects" class="nav-link text-sm text-neutral-400" onclick="navigateTo('projects')">Projects</a>
+                <a href="#contact" class="nav-link text-sm text-neutral-400" onclick="navigateTo('contact')">Contact</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="mailto:kavipaingai555@gmail.com" class="hidden md:flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors"><i data-lucide="mail" class="w-4 h-4"></i></a>
+                <button class="md:hidden text-neutral-400 hover:text-white" onclick="toggleMobileMenu()"><i data-lucide="menu" class="w-6 h-6" id="menuIcon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu fixed inset-0 z-40 bg-[#050505]/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8" id="mobileMenu">
+        <a href="#home" class="text-2xl font-medium text-neutral-300 hover:text-white transition-colors" onclick="navigateTo('home');toggleMobileMenu()">Home</a>
+        <a href="#about" class="text-2xl font-medium text-neutral-300 hover:text-white transition-colors" onclick="navigateTo('about');toggleMobileMenu()">About</a>
+        <a href="#skills" class="text-2xl font-medium text-neutral-300 hover:text-white transition-colors" onclick="navigateTo('skills');toggleMobileMenu()">Skills</a>
+        <a href="#projects" class="text-2xl font-medium text-neutral-300 hover:text-white transition-colors" onclick="navigateTo('projects');toggleMobileMenu()">Projects</a>
+        <a href="#contact" class="text-2xl font-medium text-neutral-300 hover:text-white transition-colors" onclick="navigateTo('contact');toggleMobileMenu()">Contact</a>
+        <div class="flex gap-6 mt-4">
+            <a href="mailto:kavipaingai555@gmail.com" class="text-neutral-500 hover:text-white transition-colors"><i data-lucide="mail" class="w-6 h-6"></i></a>
+            <a href="https://linkedin.com/in/kavipaingai" target="_blank" class="text-neutral-500 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+            <a href="https://github.com/kavipaingai" target="_blank" class="text-neutral-500 hover:text-white transition-colors"><i data-lucide="github" class="w-6 h-6"></i></a>
+        </div>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="min-h-screen relative flex items-center overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full blend-overlay" style="background:radial-gradient(circle,rgba(220,38,38,.08) 0%,transparent 70%);filter:blur(100px)"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full blend-overlay" style="background:radial-gradient(circle,rgba(59,130,246,.06) 0%,transparent 70%);filter:blur(120px)"></div>
+        </div>
+        <div class="kamui-container">
+            <svg class="kamui-spiral" viewBox="0 0 600 600" fill="none">
+                <path d="M300 300m-250 0a250 250 0 1 1 500 0a250 250 0 1 1 -500 0" stroke="#dc2626" stroke-width=".5" opacity=".3"/>
+                <path d="M300 300m-200 0a200 200 0 1 1 400 0a200 200 0 1 1 -400 0" stroke="#dc2626" stroke-width=".5" opacity=".25"/>
+                <path d="M300 300m-150 0a150 150 0 1 1 300 0a150 150 0 1 1 -300 0" stroke="#dc2626" stroke-width=".5" opacity=".2"/>
+                <path d="M300 300m-100 0a100 100 0 1 1 200 0a100 100 0 1 1 -200 0" stroke="#dc2626" stroke-width=".5" opacity=".15"/>
+                <path d="M300 300m-50 0a50 50 0 1 1 100 0a50 50 0 1 1 -100 0" stroke="#dc2626" stroke-width="1" opacity=".4"/>
+                <path d="M300 300 Q350 250 300 200 Q250 150 200 200 Q150 250 200 300 Q250 350 300 300" stroke="#dc2626" stroke-width="1" fill="none" opacity=".4"/>
+                <path d="M300 300 Q250 350 300 400 Q350 450 400 400 Q450 350 400 300 Q350 250 300 300" stroke="#dc2626" stroke-width="1" fill="none" opacity=".4"/>
+                <path d="M300 300 Q350 350 400 300 Q450 250 400 200 Q350 150 300 200 Q250 250 300 300" stroke="#dc2626" stroke-width=".8" fill="none" opacity=".3"/>
+            </svg>
+            <svg class="kamui-spiral kamui-spiral-reverse" viewBox="0 0 600 600" fill="none">
+                <path d="M300 300m-220 0a220 220 0 1 0 440 0a220 220 0 1 0 -440 0" stroke="#dc2626" stroke-width=".3" opacity=".2" stroke-dasharray="10 20"/>
+                <path d="M300 300m-170 0a170 170 0 1 0 340 0a170 170 0 1 0 -340 0" stroke="#dc2626" stroke-width=".3" opacity=".15" stroke-dasharray="5 15"/>
+            </svg>
+        </div>
+        <div class="sharingan"><div class="tomoe"></div><div class="tomoe"></div><div class="tomoe"></div></div>
+        <div id="particles" class="absolute inset-0 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 w-full">
+            <div class="max-w-3xl">
+                <div class="warp-in" style="animation-delay:.2s">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8" style="background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.15)">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                        <span class="text-xs font-medium text-red-400 tracking-wide uppercase">Open to Opportunities</span>
+                    </div>
+                </div>
+                <h1 class="warp-in" style="animation-delay:.4s">
+                    <span class="block text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[1.05] gradient-text-blue">Kaviazhakan</span>
+                    <span class="block text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[1.05] gradient-text mt-2">.B</span>
+                </h1>
+                <p class="warp-in mt-8 text-lg md:text-xl text-neutral-400 leading-relaxed max-w-xl" style="animation-delay:.6s">2nd Year B.Tech Student specializing in <span class="text-white font-medium">Artificial Intelligence</span> & <span class="text-white font-medium">Data Science</span> at ACET, Coimbatore.</p>
+                <p class="warp-in mt-4 text-sm text-neutral-500 font-mono" style="animation-delay:.7s">Batch 2024 — 2028 &nbsp;|&nbsp; Asian College of Engineering and Technology</p>
+                <div class="warp-in flex flex-wrap gap-4 mt-10" style="animation-delay:.8s">
+                    <a href="#contact" onclick="navigateTo('contact')" class="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-medium text-lg transition-all hover:scale-105 active:scale-95" style="background:linear-gradient(135deg,#dc2626,#991b1b);box-shadow:0 0 30px rgba(220,38,38,.3)">Get in Touch<i data-lucide="arrow-right" class="w-5 h-5 transition-transform group-hover:translate-x-1"></i></a>
+                    <a href="#projects" onclick="navigateTo('projects')" class="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-neutral-300 font-medium text-lg transition-all hover:scale-105 active:scale-95" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)">View Projects<i data-lucide="folder-open" class="w-5 h-5 transition-transform group-hover:translate-x-1"></i></a>
+                </div>
+                <div class="warp-in flex gap-5 mt-12" style="animation-delay:1s">
+                    <a href="mailto:kavipaingai555@gmail.com" class="text-neutral-600 hover:text-red-400 transition-colors duration-300"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                    <a href="https://linkedin.com/in/kavipaingai" target="_blank" class="text-neutral-600 hover:text-blue-400 transition-colors duration-300"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="https://github.com/kavipaingai" target="_blank" class="text-neutral-600 hover:text-white transition-colors duration-300"><i data-lucide="github" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-[10px] text-neutral-600 uppercase tracking-widest">Scroll</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-neutral-600"></i>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="py-32 relative">
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 20% 50%,rgba(220,38,38,.04) 0%,transparent 60%)"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="animate-on-scroll">
+                <span class="text-[10px] font-bold uppercase tracking-[.2em] text-red-500/70">About Me</span>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight mt-4 gradient-text-blue leading-[1.1]">Who I Am</h2>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-16 mt-16">
+                <div class="animate-on-scroll delay-200">
+                    <p class="text-lg text-neutral-400 leading-relaxed">I'm <span class="text-white font-medium">Kaviazhakan .B</span>, a passionate and driven 2nd year B.Tech student at <span class="text-white font-medium">Asian College of Engineering and Technology</span>, Coimbatore, pursuing <span class="text-white font-medium">Artificial Intelligence and Data Science</span>.</p>
+                    <p class="text-lg text-neutral-400 leading-relaxed mt-6">My journey in AI & DS is fueled by a deep curiosity for how machines learn, how data tells stories, and how intelligent systems can solve real-world problems. From building foundational ML models to exploring cutting-edge deep learning architectures, I'm constantly expanding my skill set.</p>
+                    <p class="text-lg text-neutral-400 leading-relaxed mt-6">I believe in the power of <span class="text-red-400 font-medium">continuous learning</span> and <span class="text-red-400 font-medium">hands-on practice</span>. Every project I take on is a step toward mastering the craft of building intelligent, data-driven solutions.</p>
+                    <!-- Stats Row -->
+                    <div class="grid grid-cols-3 gap-4 mt-10">
+                        <div class="text-center p-4 rounded-2xl" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)">
+                            <div class="text-3xl font-semibold text-white stat-number">6+</div>
+                            <div class="text-xs text-neutral-500 mt-1">Projects</div>
+                        </div>
+                        <div class="text-center p-4 rounded-2xl" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)">
+                            <div class="text-3xl font-semibold text-white stat-number">10+</div>
+                            <div class="text-xs text-neutral-500 mt-1">Technologies</div>
+                        </div>
+                        <div class="text-center p-4 rounded-2xl" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)">
+                            <div class="text-3xl font-semibold text-white stat-number">2nd</div>
+                            <div class="text-xs text-neutral-500 mt-1">Year B.Tech</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-on-scroll delay-400">
+                    <div class="rounded-[32px] p-8 space-y-6" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:rgba(220,38,38,.1)"><i data-lucide="graduation-cap" class="w-6 h-6 text-red-400"></i></div>
+                            <div><h4 class="text-white font-medium">Education</h4><p class="text-sm text-neutral-500 mt-1">B.Tech AI & Data Science</p><p class="text-sm text-neutral-600">ACET, Coimbatore • 2024–2028</p></div>
+                        </div>
+                        <div class="h-px" style="background:rgba(255,255,255,.05)"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:rgba(59,130,246,.1)"><i data-lucide="map-pin" class="w-6 h-6 text-blue-400"></i></div>
+                            <div><h4 class="text-white font-medium">Location</h4><p class="text-sm text-neutral-500 mt-1">Coimbatore, Tamil Nadu</p><p class="text-sm text-neutral-600">India — 641110</p></div>
+                        </div>
+                        <div class="h-px" style="background:rgba(255,255,255,.05)"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:rgba(34,197,94,.1)"><i data-lucide="target" class="w-6 h-6 text-green-400"></i></div>
+                            <div><h4 class="text-white font-medium">Focus Areas</h4><p class="text-sm text-neutral-500 mt-1">Machine Learning • Deep Learning</p><p class="text-sm text-neutral-600">NLP • Computer Vision • Data Analytics</p></div>
+                        </div>
+                        <div class="h-px" style="background:rgba(255,255,255,.05)"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:rgba(168,85,247,.1)"><i data-lucide="heart" class="w-6 h-6 text-purple-400"></i></div>
+                            <div><h4 class="text-white font-medium">Interests</h4><p class="text-sm text-neutral-500 mt-1">AI Research • Open Source</p><p class="text-sm text-neutral-600">Competitive Programming • Tech Blogging</p></div>
+                        </div>
+                        <div class="h-px" style="background:rgba(255,255,255,.05)"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:rgba(251,191,36,.1)"><i data-lucide="languages" class="w-6 h-6 text-yellow-400"></i></div>
+                            <div><h4 class="text-white font-medium">Languages</h4><p class="text-sm text-neutral-500 mt-1">Tamil (Native) • English (Professional)</p><p class="text-sm text-neutral-600">Hindi (Conversational)</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="py-32 relative" style="background:#0A0A0A">
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 80% 50%,rgba(59,130,246,.04) 0%,transparent 60%)"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="animate-on-scroll text-center">
+                <span class="text-[10px] font-bold uppercase tracking-[.2em] text-blue-500/70">Skills & Tools</span>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight mt-4 gradient-text-blue leading-[1.1]">Technical Arsenal</h2>
+                <p class="text-neutral-500 text-lg mt-6 max-w-2xl mx-auto">Technologies and tools I work with to build intelligent, data-driven solutions.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
+                <!-- Programming Languages -->
+                <div class="skill-card rounded-[32px] p-8 animate-on-scroll delay-100" style="background:rgba(255,255,255,.03)">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(220,38,38,.1)"><i data-lucide="code-2" class="w-6 h-6 text-red-400"></i></div>
+                    <h3 class="text-xl font-medium text-white">Programming Languages</h3>
+                    <div class="mt-6 space-y-4">
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">Python</span><span class="text-red-400">90%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-red-600 to-red-400" data-width="90%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">C</span><span class="text-red-400">75%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-red-600 to-red-400" data-width="75%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">C++</span><span class="text-red-400">65%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-red-600 to-red-400" data-width="65%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">Java</span><span class="text-red-400">60%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-red-600 to-red-400" data-width="60%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">R Programming</span><span class="text-red-400">50%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-red-600 to-red-400" data-width="50%"></div></div></div>
+                    </div>
+                </div>
+
+                <!-- AI / ML Frameworks -->
+                <div class="skill-card rounded-[32px] p-8 animate-on-scroll delay-200" style="background:rgba(255,255,255,.03)">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(59,130,246,.1)"><i data-lucide="brain" class="w-6 h-6 text-blue-400"></i></div>
+                    <h3 class="text-xl font-medium text-white">AI & ML Frameworks</h3>
+                    <div class="mt-6 space-y-4">
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">Scikit-Learn</span><span class="text-blue-400">85%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400" data-width="85%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">TensorFlow / Keras</span><span class="text-blue-400">75%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400" data-width="75%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">PyTorch</span><span class="text-blue-400">60%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400" data-width="60%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">OpenCV</span><span class="text-blue-400">70%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400" data-width="70%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">NLTK / SpaCy</span><span class="text-blue-400">65%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400" data-width="65%"></div></div></div>
+                    </div>
+                </div>
+
+                <!-- Data Science & Analytics -->
+                <div class="skill-card rounded-[32px] p-8 animate-on-scroll delay-300" style="background:rgba(255,255,255,.03)">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(34,197,94,.1)"><i data-lucide="bar-chart-3" class="w-6 h-6 text-green-400"></i></div>
+                    <h3 class="text-xl font-medium text-white">Data Science & Analytics</h3>
+                    <div class="mt-6 space-y-4">
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">Pandas</span><span class="text-green-400">90%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-green-600 to-green-400" data-width="90%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">NumPy</span><span class="text-green-400">88%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-green-600 to-green-400" data-width="88%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">Matplotlib / Seaborn</span><span class="text-green-400">82%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-green-600 to-green-400" data-width="82%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">Plotly</span><span class="text-green-400">70%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-green-600 to-green-400" data-width="70%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">Power BI</span><span class="text-green-400">60%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-green-600 to-green-400" data-width="60%"></div></div></div>
+                    </div>
+                </div>
+
+                <!-- Databases -->
+                <div class="skill-card rounded-[32px] p-8 animate-on-scroll delay-400" style="background:rgba(255,255,255,.03)">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(251,146,60,.1)"><i data-lucide="database" class="w-6 h-6 text-orange-400"></i></div>
+                    <h3 class="text-xl font-medium text-white">Databases</h3>
+                    <div class="mt-6 space-y-4">
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">MySQL</span><span class="text-orange-400">80%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-orange-600 to-orange-400" data-width="80%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">MongoDB</span><span class="text-orange-400">65%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-orange-600 to-orange-400" data-width="65%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">SQLite</span><span class="text-orange-400">70%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-orange-600 to-orange-400" data-width="70%"></div></div></div>
+                        <div><div class="flex justify-between text-sm mb-2"><span class="text-neutral-400">Firebase</span><span class="text-orange-400">55%</span></div><div class="h-1.5 rounded-full bg-white/5"><div class="progress-fill h-full rounded-full bg-gradient-to-r from-orange-600 to-orange-400" data-width="55%"></div></div></div>
+                    </div>
+                </div>
+
+                <!-- Web & Deployment -->
+                <div class="skill-card rounded-[32px] p-8 animate-on-scroll delay-500" style="background:rgba(255,255,255,.03)">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(168,85,247,.1)"><i data-lucide="globe" class="w-6 h-6 text-purple-400"></i></div>
+                    <h3 class="text-xl font-medium text-white">Web & Deployment</h3>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-purple-300" style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.15)">HTML5</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-purple-300" style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.15)">CSS3</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-purple-300" style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.15)">JavaScript</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-purple-300" style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.15)">Flask</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-purple-300" style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.15)">Streamlit</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-purple-300" style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.15)">FastAPI</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-purple-300" style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.15)">Tailwind CSS</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-purple-300" style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.15)">Heroku</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-purple-300" style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.15)">Vercel</span>
+                    </div>
+                </div>
+
+                <!-- Tools & Platforms -->
+                <div class="skill-card rounded-[32px] p-8 animate-on-scroll delay-600" style="background:rgba(255,255,255,.03)">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(251,191,36,.1)"><i data-lucide="wrench" class="w-6 h-6 text-yellow-400"></i></div>
+                    <h3 class="text-xl font-medium text-white">Tools & Platforms</h3>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-yellow-300" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.15)">Git & GitHub</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-yellow-300" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.15)">VS Code</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-yellow-300" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.15)">Jupyter Notebook</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-yellow-300" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.15)">Google Colab</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-yellow-300" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.15)">Anaconda</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-yellow-300" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.15)">Postman</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-yellow-300" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.15)">Kaggle</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-yellow-300" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.15)">Linux</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-yellow-300" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.15)">Notion</span>
+                        <span class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium text-yellow-300" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.15)">Figma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Skills Row -->
+            <div class="mt-10 animate-on-scroll delay-700">
+                <div class="rounded-[32px] p-8" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)">
+                    <h3 class="text-xl font-medium text-white mb-6 flex items-center gap-3">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-pink-400"></i>
+                        Currently Learning & Exploring
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-xl text-sm font-medium text-neutral-300 tag-pill" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">🤗 Hugging Face</span>
+                        <span class="px-4 py-2 rounded-xl text-sm font-medium text-neutral-300 tag-pill" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">🔗 LangChain</span>
+                        <span class="px-4 py-2 rounded-xl text-sm font-medium text-neutral-300 tag-pill" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">🧠 Transformer Models</span>
+                        <span class="px-4 py-2 rounded-xl text-sm font-medium text-neutral-300 tag-pill" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">🐳 Docker</span>
+                        <span class="px-4 py-2 rounded-xl text-sm font-medium text-neutral-300 tag-pill" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">☁️ AWS Cloud</span>
+                        <span class="px-4 py-2 rounded-xl text-sm font-medium text-neutral-300 tag-pill" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">📊 Tableau</span>
+                        <span class="px-4 py-2 rounded-xl text-sm font-medium text-neutral-300 tag-pill" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">🐍 Django</span>
+                        <span class="px-4 py-2 rounded-xl text-sm font-medium text-neutral-300 tag-pill" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">⚡ PySpark</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="py-32 relative">
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 50% 0%,rgba(59,130,246,.04) 0%,transparent 60%)"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="animate-on-scroll text-center">
+                <span class="text-[10px] font-bold uppercase tracking-[.2em] text-blue-500/70">Projects</span>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight mt-4 gradient-text-blue leading-[1.1]">Featured Work</h2>
+                <p class="text-neutral-500 text-lg mt-6 max-w-2xl mx-auto">A showcase of projects demonstrating my skills in AI, Data Science, and software development.</p>
+            </div>
+
+            <!-- Project Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mt-12 animate-on-scroll delay-100">
+                <button class="project-filter active px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="all" onclick="filterProjects('all',this)">All Projects</button>
+                <button class="project-filter px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="ml" onclick="filterProjects('ml',this)">Machine Learning</button>
+                <button class="project-filter px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="dl" onclick="filterProjects('dl',this)">Deep Learning</button>
+                <button class="project-filter px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="ds" onclick="filterProjects('ds',this)">Data Science</button>
+                <button class="project-filter px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="web" onclick="filterProjects('web',this)">Web / App</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12" id="projectGrid">
+
+                <!-- Project 1 -->
+                <div class="project-card rounded-[32px] overflow-hidden animate-on-scroll delay-100" data-category="ml">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/sentiment-nlp-analysis/600/350.jpg" alt="Sentiment Analysis" class="project-img w-full h-full object-cover opacity-60 transition-all duration-700">
+                        <div class="absolute inset-0" style="background:linear-gradient(to top,#050505,transparent 60%)"></div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-blue-300" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.2)">NLP</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-red-300" style="background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.2)">ML</span>
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="text-xl font-medium text-white">Sentiment Analysis Engine</h3>
+                        <p class="text-neutral-400 text-sm mt-3 leading-relaxed">NLP system to classify customer reviews as positive/negative/neutral using TF-IDF vectorization and SVM classifier. Achieved 92% accuracy on 50K IMDb reviews dataset.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Python</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Scikit-Learn</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">NLTK</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Streamlit</span>
+                        </div>
+                        <div class="flex gap-4 mt-5 pt-5" style="border-top:1px solid rgba(255,255,255,.05)">
+                            <a href="https://github.com/kavipaingai" target="_blank" class="group inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors"><i data-lucide="github" class="w-3.5 h-3.5"></i> Code</a>
+                            <a href="#" class="group inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card rounded-[32px] overflow-hidden animate-on-scroll delay-200" data-category="dl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/object-detection-yolo-cv/600/350.jpg" alt="Object Detection" class="project-img w-full h-full object-cover opacity-60 transition-all duration-700">
+                        <div class="absolute inset-0" style="background:linear-gradient(to top,#050505,transparent 60%)"></div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-red-300" style="background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.2)">CV</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-purple-300" style="background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.2)">DL</span>
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="text-xl font-medium text-white">Real-Time Object Detection</h3>
+                        <p class="text-neutral-400 text-sm mt-3 leading-relaxed">YOLOv8-based object detection system processing live webcam feeds at 30 FPS. Detects 80+ COCO classes with bounding boxes, confidence scores, and real-time FPS counter.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Python</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">YOLOv8</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">OpenCV</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Ultralytics</span>
+                        </div>
+                        <div class="flex gap-4 mt-5 pt-5" style="border-top:1px solid rgba(255,255,255,.05)">
+                            <a href="https://github.com/kavipaingai" target="_blank" class="group inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors"><i data-lucide="github" class="w-3.5 h-3.5"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card rounded-[32px] overflow-hidden animate-on-scroll delay-300" data-category="ds">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/student-dashboard-analytics/600/350.jpg" alt="Data Dashboard" class="project-img w-full h-full object-cover opacity-60 transition-all duration-700">
+                        <div class="absolute inset-0" style="background:linear-gradient(to top,#050505,transparent 60%)"></div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-green-300" style="background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.2)">Analytics</span>
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="text-xl font-medium text-white">Student Performance Dashboard</h3>
+                        <p class="text-neutral-400 text-sm mt-3 leading-relaxed">Interactive analytics dashboard visualizing 10K+ student records. Features include correlation heatmaps, distribution plots, and at-risk student prediction using feature importance analysis.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Streamlit</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Plotly</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Pandas</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">SQL</span>
+                        </div>
+                        <div class="flex gap-4 mt-5 pt-5" style="border-top:1px solid rgba(255,255,255,.05)">
+                            <a href="https://github.com/kavipaingai" target="_blank" class="group inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors"><i data-lucide="github" class="w-3.5 h-3.5"></i> Code</a>
+                            <a href="#" class="group inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card rounded-[32px] overflow-hidden animate-on-scroll delay-400" data-category="dl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/chatbot-ai-conversation/600/350.jpg" alt="AI Chatbot" class="project-img w-full h-full object-cover opacity-60 transition-all duration-700">
+                        <div class="absolute inset-0" style="background:linear-gradient(to top,#050505,transparent 60%)"></div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-purple-300" style="background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.2)">Deep Learning</span>
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="text-xl font-medium text-white">AI-Powered Chatbot</h3>
+                        <p class="text-neutral-400 text-sm mt-3 leading-relaxed">Sequence-to-sequence chatbot with LSTM encoder-decoder and attention mechanism. Trained on Cornell Movie-Dialogs corpus with a web-based chat interface for real-time interaction.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">PyTorch</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Flask</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">HTML/CSS</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">JavaScript</span>
+                        </div>
+                        <div class="flex gap-4 mt-5 pt-5" style="border-top:1px solid rgba(255,255,255,.05)">
+                            <a href="https://github.com/kavipaingai" target="_blank" class="group inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors"><i data-lucide="github" class="w-3.5 h-3.5"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card rounded-[32px] overflow-hidden animate-on-scroll delay-500" data-category="ml">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/disease-prediction-medical/600/350.jpg" alt="Disease Prediction" class="project-img w-full h-full object-cover opacity-60 transition-all duration-700">
+                        <div class="absolute inset-0" style="background:linear-gradient(to top,#050505,transparent 60%)"></div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-red-300" style="background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.2)">ML</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-green-300" style="background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.2)">Healthcare</span>
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="text-xl font-medium text-white">Disease Prediction System</h3>
+                        <p class="text-neutral-400 text-sm mt-3 leading-relaxed">Multi-disease prediction system (Diabetes, Heart Disease, Parkinson's) using ensemble methods. Compared Random Forest, XGBoost, and SVM with cross-validation and SHAP explainability.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Python</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">XGBoost</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">SHAP</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Streamlit</span>
+                        </div>
+                        <div class="flex gap-4 mt-5 pt-5" style="border-top:1px solid rgba(255,255,255,.05)">
+                            <a href="https://github.com/kavipaingai" target="_blank" class="group inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors"><i data-lucide="github" class="w-3.5 h-3.5"></i> Code</a>
+                            <a href="#" class="group inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card rounded-[32px] overflow-hidden animate-on-scroll delay-600" data-category="web ds">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/price-prediction-stock/600/350.jpg" alt="Price Prediction" class="project-img w-full h-full object-cover opacity-60 transition-all duration-700">
+                        <div class="absolute inset-0" style="background:linear-gradient(to top,#050505,transparent 60%)"></div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-blue-300" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.2)">ML</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-yellow-300" style="background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.2)">Finance</span>
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="text-xl font-medium text-white">House Price Prediction</h3>
+                        <p class="text-neutral-400 text-sm mt-3 leading-relaxed">End-to-end ML pipeline for predicting house prices using linear regression, decision trees, and random forests. Includes automated EDA, feature engineering, and model deployment via FastAPI.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Python</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Scikit-Learn</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">FastAPI</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium text-neutral-500" style="background:rgba(255,255,255,.05)">Seaborn</span>
+                        </div>
+                        <div class="flex gap-4 mt-5 pt-5" style="border-top:1px solid rgba(255,255,255,.05)">
+                            <a href="https://github.com/kavipaingai" target="_blank" class="group inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors"><i data-lucide="github" class="w-3.5 h-3.5"></i> Code</a>
+                            <a href="#" class="group inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> API Docs</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="py-32 relative" style="background:#0A0A0A">
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 50% 80%,rgba(220,38,38,.04) 0%,transparent 60%)"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="animate-on-scroll text-center">
+                <span class="text-[10px] font-bold uppercase tracking-[.2em] text-red-500/70">Contact</span>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight mt-4 gradient-text-blue leading-[1.1]">Let's Connect</h2>
+                <p class="text-neutral-500 text-lg mt-6 max-w-2xl mx-auto">Have a question, collaboration idea, internship opportunity, or just want to say hi? I'd love to hear from you.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-10 mt-16">
+                <!-- Contact Info - 2 cols -->
+                <div class="lg:col-span-2 space-y-5 animate-on-scroll delay-100">
+                    <a href="mailto:kavipaingai555@gmail.com" class="contact-card flex items-center gap-5 p-5 rounded-2xl" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(220,38,38,.1)"><i data-lucide="mail" class="w-5 h-5 text-red-400"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-xs text-neutral-500 uppercase tracking-wider">Email</p>
+                            <p class="text-white text-sm font-medium mt-0.5 truncate">kavipaingai555@gmail.com</p>
+                        </div>
+                    </a>
+                    <a href="https://linkedin.com/in/kavipaingai" target="_blank" class="contact-card flex items-center gap-5 p-5 rounded-2xl" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(59,130,246,.1)"><i data-lucide="linkedin" class="w-5 h-5 text-blue-400"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-xs text-neutral-500 uppercase tracking-wider">LinkedIn</p>
+                            <p class="text-white text-sm font-medium mt-0.5 truncate">linkedin.com/in/kavipaingai</p>
+                        </div>
+                    </a>
+                    <a href="https://github.com/kavipaingai" target="_blank" class="contact-card flex items-center gap-5 p-5 rounded-2xl" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(255,255,255,.08)"><i data-lucide="github" class="w-5 h-5 text-neutral-300"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-xs text-neutral-500 uppercase tracking-wider">GitHub</p>
+                            <p class="text-white text-sm font-medium mt-0.5 truncate">github.com/kavipaingai</p>
+                        </div>
+                    </a>
+                    <a href="https://kaggle.com/kavipaingai" target="_blank" class="contact-card flex items-center gap-5 p-5 rounded-2xl" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(251,191,36,.1)"><svg class="w-5 h-5 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.282.18.046.149.034.238-.036.27l-6.555 6.344 6.836 8.507c.095.104.117.208.074.324z"/></svg></div>
+                        <div class="min-w-0">
+                            <
